@@ -50,7 +50,7 @@ param(
 
 $Repo = 'ersinkoc/phonebox'
 $Package = 'net.oxog.phonebox.deskpanel'
-$SettingsUrl = 'http://127.0.0.1:8765'
+$SettingsUrl = 'http://127.0.0.1:8764'
 
 function Write-Step([string]$Text) { Write-Host ''; Write-Host "==> $Text" -ForegroundColor Cyan }
 function Write-Info([string]$Text) { Write-Host "    $Text" }
@@ -404,6 +404,9 @@ function Install-PhoneBox {
 
         $owner = Get-PortOwner 8765
         if ($owner -and $owner -ne 'PhoneBoxAgent' -and $owner -ne 'DeskAgent') {
+
+
+        
             Write-Caution "Port 8765 is used by $owner. PhoneBox needs this port; close $owner or PhoneBox will not start."
         }
 
